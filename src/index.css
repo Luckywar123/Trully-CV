@@ -1,0 +1,358 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #030b14;
+  --bg2: #070f1c;
+  --cyan: #00d9ff;
+  --cyan-dim: rgba(0, 217, 255, 0.15);
+  --cyan-glow: rgba(0, 217, 255, 0.4);
+  --orange: #ff6b35;
+  --orange-dim: rgba(255, 107, 53, 0.15);
+  --text: #cdd9e5;
+  --text-dim: #546478;
+  --border: rgba(0, 217, 255, 0.12);
+  --border-hover: rgba(0, 217, 255, 0.35);
+  --card: rgba(7, 15, 28, 0.8);
+  --font-head: 'Chakra Petch', monospace;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--cyan); border-radius: 2px; }
+
+/* Selection */
+::selection {
+  background: var(--cyan-glow);
+  color: white;
+}
+
+/* Animated grid background */
+.grid-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(0, 217, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 217, 255, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  animation: gridShift 20s linear infinite;
+}
+
+@keyframes gridShift {
+  0% { background-position: 0 0; }
+  100% { background-position: 60px 60px; }
+}
+
+/* Glowing orbs */
+.orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+  animation: orbFloat 12s ease-in-out infinite;
+}
+.orb-1 {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(0, 217, 255, 0.12), transparent 70%);
+  top: -100px; left: -100px;
+  animation-delay: 0s;
+}
+.orb-2 {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(255, 107, 53, 0.08), transparent 70%);
+  bottom: -150px; right: -100px;
+  animation-delay: -6s;
+}
+.orb-3 {
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(0, 217, 255, 0.07), transparent 70%);
+  top: 50%; left: 60%;
+  animation-delay: -3s;
+  animation-duration: 15s;
+}
+
+@keyframes orbFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -40px) scale(1.05); }
+  66% { transform: translate(-20px, 20px) scale(0.95); }
+}
+
+/* Glitch text effect */
+@keyframes glitch1 {
+  0%, 90%, 100% { transform: translate(0); clip-path: none; }
+  92% { transform: translate(-3px, 0); clip-path: inset(0 0 60% 0); }
+  94% { transform: translate(3px, 0); clip-path: inset(40% 0 0 0); }
+  96% { transform: translate(-2px, 0); clip-path: inset(20% 0 50% 0); }
+  98% { transform: translate(2px, 0); clip-path: none; }
+}
+
+.glitch {
+  position: relative;
+  animation: glitch1 5s infinite;
+}
+.glitch::before, .glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
+}
+.glitch::before {
+  color: var(--cyan);
+  animation: glitch1 5s infinite;
+  animation-delay: 0.05s;
+  clip-path: inset(0 0 50% 0);
+}
+.glitch::after {
+  color: var(--orange);
+  animation: glitch1 5s infinite;
+  animation-delay: 0.1s;
+  clip-path: inset(50% 0 0 0);
+}
+
+/* Scan line on hero */
+@keyframes scanLine {
+  0% { top: -10%; }
+  100% { top: 110%; }
+}
+.scan-line {
+  position: absolute;
+  left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+  animation: scanLine 4s linear infinite;
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0.3;
+}
+
+/* Typing cursor */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  background: var(--cyan);
+  vertical-align: text-bottom;
+  animation: blink 0.8s infinite;
+  margin-left: 4px;
+}
+
+/* Fade-in-up for sections */
+.fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Section label */
+.section-label {
+  font-family: var(--font-head);
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  margin-bottom: 0.5rem;
+}
+
+/* Section title */
+.section-title {
+  font-family: var(--font-head);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 700;
+  color: white;
+  line-height: 1.1;
+}
+.section-title span {
+  color: var(--cyan);
+}
+
+/* Card base */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  backdrop-filter: blur(12px);
+  transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+}
+.card:hover {
+  border-color: var(--border-hover);
+  box-shadow: 0 0 30px rgba(0, 217, 255, 0.08), 0 8px 32px rgba(0,0,0,0.4);
+  transform: translateY(-2px);
+}
+
+/* Cyan line accent */
+.line-accent {
+  display: inline-block;
+  width: 40px;
+  height: 2px;
+  background: var(--cyan);
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+.line-accent::after {
+  content: '';
+  position: absolute;
+  left: 48px;
+  top: 0;
+  width: 8px;
+  height: 2px;
+  background: var(--orange);
+}
+
+/* Tag / badge */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  background: var(--cyan-dim);
+  border: 1px solid rgba(0, 217, 255, 0.25);
+  border-radius: 2px;
+  font-family: var(--font-head);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--cyan);
+  text-transform: uppercase;
+}
+
+/* Hex badge */
+.hex-badge {
+  font-family: var(--font-head);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: var(--orange);
+  background: var(--orange-dim);
+  border: 1px solid rgba(255, 107, 53, 0.25);
+  padding: 2px 8px;
+  border-radius: 2px;
+}
+
+/* Neon button */
+.btn-primary {
+  font-family: var(--font-head);
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--bg);
+  background: var(--cyan);
+  border: none;
+  padding: 12px 28px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+  transition: background 0.3s, box-shadow 0.3s;
+  font-weight: 600;
+}
+.btn-primary:hover {
+  background: white;
+  box-shadow: 0 0 20px var(--cyan-glow);
+}
+
+.btn-outline {
+  font-family: var(--font-head);
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  background: transparent;
+  border: 1px solid var(--cyan);
+  padding: 11px 28px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+  transition: all 0.3s;
+  font-weight: 600;
+}
+.btn-outline:hover {
+  background: var(--cyan-dim);
+  box-shadow: 0 0 20px rgba(0, 217, 255, 0.15);
+}
+
+/* Divider */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-hover), transparent);
+  margin: 5rem 0;
+}
+
+/* Timeline line */
+.timeline-line {
+  width: 1px;
+  background: linear-gradient(to bottom, var(--cyan), var(--orange), transparent);
+}
+
+/* Skill bar */
+@keyframes barFill {
+  from { width: 0%; }
+}
+.skill-bar-fill {
+  height: 3px;
+  background: linear-gradient(90deg, var(--cyan), var(--orange));
+  border-radius: 0;
+  position: relative;
+  box-shadow: 0 0 8px var(--cyan-glow);
+}
+.skill-bar-fill::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6px;
+  height: 6px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 0 6px var(--cyan);
+}
+
+/* Corner bracket decoration */
+.bracket {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-color: var(--cyan);
+  border-style: solid;
+  opacity: 0.5;
+}
+.bracket-tl { top: -1px; left: -1px; border-width: 1px 0 0 1px; }
+.bracket-tr { top: -1px; right: -1px; border-width: 1px 1px 0 0; }
+.bracket-bl { bottom: -1px; left: -1px; border-width: 0 0 1px 1px; }
+.bracket-br { bottom: -1px; right: -1px; border-width: 0 1px 1px 0; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hide-mobile { display: none !important; }
+}
+@media (min-width: 769px) {
+  .hide-desktop { display: none !important; }
+}
